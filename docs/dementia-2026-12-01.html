@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dementia Research &middot; 失智症研究文獻日報 &middot; 2026年12月1日</title>
+<meta name="description" content="2026年12月1日 失智症研究文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 110px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .clinic-links { gap: 8px; } .clinic-link { padding: 14px 18px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>Dementia Research &middot; 失智症研究文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月1日</span>
+        <span class="badge badge-count">📊 27 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於阿茲海默症與前額葉失智症的生物標誌物開發、血流動力學影像特徵分析，以及失智症照護中的文化尾介入與照護者心理韌性。重點包括基於血漿的P-Tau217/Tau181自動化平台評估、Tau病理的PET示�膠體、前額葉失智症白質微結構分類，以及電子健康介入在提升照護者準備度與韌性方面的應用。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧪</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>血基生物標誌物對阿茲海默病：全自動平台上pTau217與pTau181檢測的診斷效能評估</h3>
+          <p class="journal-source">Journal of the neurological sciences &middot; Blood-based biomarkers for Alzheimer's disease: Evaluating the diagnostic performance of plasma pTau217 and pTau181 assays on a fully automated platform.</p>
+          <p>報告在全自動化平台上驗證pTau217與pTau181之間的診斷效能，pTau217在早期阿茲海默症篩檢中表現出優越的特異性與靈敏度，自動化檢測有助於臨床實務中的常規化應用。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">阿茲海默症疑患及健康對照</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">血漿pTau217與pTau181檢測</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統診斷方法或其他生物標誌物</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">診斷敏感度、特異度及ROC曲線分析結果</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標誌</span><span class="tag">血漿檢測</span><span class="tag">診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43110821/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🔬</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>阿茲海默症與痴呆症的PET示膠體開發：掃描阿茲海默症與Tau病理</h3>
+          <p class="journal-source">Applied radiation and isotopes &middot; Development of (44)Sc/(64)Cu peptides-DOTA complexes as potential PET probes to image Alzheimer's disease and Tauopathies.</p>
+          <p>開發銻-44與銨-64標示的DOTA多肽膠體，作為潛在的PET示膠體，能精準影像阿茲海默症與Tau病理的分佈，為臨床病理診斷與新藥研發提供非侵入性工具。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">研究對象為動物模型與潛在臨床患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">(44)Sc/(64)Cu peptides-DOTA膠體</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統PET示膠體或其他影像技術</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">示膠體在大腦中的分佈特異性與穩定性評估</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">PET示膠體</span><span class="tag">Tau病理</span><span class="tag">影像技術</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43110982/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🧬</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>前額葉痴呆TDP-43病理在LRP10變異載體中的表現</h3>
+          <p class="journal-source">Brain pathology &middot; Frontotemporal lobar degeneration-TDP43 in a carrier of the LRP10 p.Arg235Cys variant.</p>
+          <p>描述一例攜帶LRP10 p.Arg235Cys變異的前額葉痴呆TDP-43病理個案，阐明该变异与TDP-43沉積之間的病理連結，擴遺傳性前額葉失智症的病理機制見解。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">攜帶LRP10 p.Arg235Cys變異的個體</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">臨床與病理特徵分析</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無該變異之前額葉失智症個體</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">TDP-43病理沉積模式與臨床症狀的相關性</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">前顳葉失智症</span><span class="tag">TDP-43</span><span class="tag">遺傳變異</span><span class="tag">病理分類</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43107478/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>晚鬱症認知障礙的功能網絡特徵：探索性結構-功能映射研究</h3>
+          <p class="journal-source">Psychiatry research &middot; Functional network characteristics of cognitive impairment in late-onset depression: An exploratory structure-function mapping study.</p>
+          <p>探討晚 onset 抑鬱症患者的功能網絡特徵，透過結構-功能映射揭示認知障礙與腦網絡異常之間的關聯，為區分抑鬱症與痴呆症的神經影像生物標誌提供參考。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">晚發抑鬱症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">功能性磁振造影影像分析</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">正常對照或早期抑鬱症群</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">功能網絡重組模式與認知表現的關聯</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">認知障礙</span><span class="tag">神經影像</span><span class="tag">區鑑別診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43111001/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>認知光譜中的語意變異症與主要進行性失語症白質微結構分類</h3>
+          <p class="journal-source">NeuroImage: Clinical &middot; White matter profiling in semantic variants of frontotemporal dementia and primary progressive aphasia: Associations with cortical atrophy and clinical features.</p>
+          <p>分析語意變異症與主要進行性失語症患者的白質微結構，發現其與皮質萎縮及臨床特徵的相關性，為前額葉失智症的亞型分類與預後評估提供微結構證據。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">語意變異症與主要進行性失語症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">擴散 tensor 影像分析</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">健康對照或其他失智症亞型</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">白質微結構異常與臨床症狀嚴重度的相關性</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">前顳葉失智症</span><span class="tag">白質微結構</span><span class="tag">認知評估</span><span class="tag">影像生物標誌</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43110523/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">👩‍💻</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>韓裔與華裔美國婦女在文化量身定制的科技型介入中的喪親體驗</h3>
+          <p class="journal-source">Dementia &middot; "This Space Was My Self-Care": Korean and Chinese American Women Caring for People Living With Dementia in a Culturally Tailored Technology-Based Intervention.</p>
+          <p>探討文化量身定制的科技型介入對照護者的影響，發現介入不僅提升了自我照顧認識，也改善了文化背景下的照護體驗，展示了文化敏感型電子健康介入在失智症照護中的潛力。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">照顧阿茲海默症或其他失智症親屬的韓裔、華裔女性</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">文化量身定制的科技型照護介入</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">常規照護或無介入組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">照護者心理幸福感、自我照顧行為與照護負擔的變化</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">照護者</span><span class="tag">文化尾介入</span><span class="tag">電子健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43109537/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">💤</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>可能失智症預防的睡眠健康：流行病學證據與機制</h3>
+          <p class="journal-source">Hypertension &middot; Sleep Health for Possible Dementia Prevention: Epidemiological Evidence and Mechanisms.</p>
+          <p>綜合流行病學數據與生物學機制，論證良好睡眠衛生在失智症預防中的重要性，特別是處理血壓與睡眠障礙之間的雙向關係，作為生活方式干預的徹底證據。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">中老年人群</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">睡眠健康促進與衛生管理</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">睡眠障礙或短睡眠群組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">認知功能軌跡變化與血壓調節機制</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">預防</span><span class="tag">睡眠</span><span class="tag">生活方式</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43109204/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#8</span>
+            <span class="emoji-icon">🛡️</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>阿茲海默症光環期的血漿膠質生物標誌物</h3>
+          <p class="journal-source">Neurobiology of disease &middot; Blood-based glial biomarkers in the Alzheimer's disease continuum.</p>
+          <p>於阿茲海默症光環期識別出血漿膠質生物標誌物，揭示了神經炎症在疾病早期進展中的角色，為免疫調節治療與早期介入提供新的生物標誌方向。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">阿茲海默症光環期患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">血漿膠質生物標誌物分析</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">晚期阿茲海默症或正常對照</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">膠質標誌物濃度與光環期認知衰退的相關性</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標誌</span><span class="tag">神經炎症</span><span class="tag">光環期</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43109998/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>（44)Sc/(64)Cu peptides-DOTA複合物作為潛在PET示膠體成像阿茲海默症與Tau痴呆</h3>
+          <p class="journal-source">Applied radiation and isotopes</p>
+          <p>開發銻-44與銨-64標示的DOTA多肽膠體，作為潛在的PET示膠體，能精準影像阿茲海默症與Tau病理的分佈。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">PET示膠體</span><span class="tag">Tau病理</span><span class="tag">影像技術</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43110982/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🖥️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>全球白質微結構在血管性與退行性疾病中的擴散張量影像特徵</h3>
+          <p class="journal-source">Journal of the neurological sciences</p>
+          <p>利用擴散張量影像分析全球白質微結構，在血管性與退行性疾病中識別出微結構異常模式，有助於不同類型失智症的影像分類。</p>
+          <div class="card-footer">
+            <span class="tag">神經影像</span><span class="tag">白質微結構</span><span class="tag">血管性失智症</span><span class="tag">退行性疾病</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43110820/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>語意變異症與主要進行性失語症的白質分析：與皮質萎縮與臨床特徵的關聯</h3>
+          <p class="journal-source">NeuroImage: Clinical</p>
+          <p>分析語意變異症與主要進行性失語症患者的白質微結構，發現其與皮質萎縮及臨床特徵的相關性，為前額葉失智症的亞型分類提供微結構證據。</p>
+          <div class="card-footer">
+            <span class="tag">前顳葉失智症</span><span class="tag">白質微結構</span><span class="tag">認知評估</span><span class="tag">影像生物標誌</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43110523/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>整合保護組學與孟デル蘭隨機化分析識別阿茲海默症的血漿可藥物蛋白</h3>
+          <p class="journal-source">CNS neuroscience & therapeutics</p>
+          <p>透過保護組學與孟デル蘭隨機化分析，識別出潛在的血漿可藥物蛋白，為阿茲海默症的新藥目標發掘提供候選リスト。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標誌</span><span class="tag">藥物目標</span><span class="tag">保護組學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43110439/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>晚鬱症認知障礙的功能網絡特徵：探索性結構-功能映射研究</h3>
+          <p class="journal-source">Psychiatry research</p>
+          <p>探討晚 onset 抑鬱症患者的功能網絡特徵，透過結構-功能映射揭示認知障礙與腦網絡異常之間的關聯，為區分抑鬱症與痴呆症的神經影像生物標誌提供參考。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">認知障礙</span><span class="tag">神經影像</span><span class="tag">區鑑別診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43111001/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>晚發抑鬱症患者認知障礙的功能網絡特徵：探索性結構-功能映射研究</h3>
+          <p class="journal-source">Psychiatry research</p>
+          <p>探討晚發抑鬱症患者的功能網絡特徵，透過結構-功能映射揭示認知障礙與腦網絡異常之間的關聯。</p>
+          <div class="card-footer">
+            <span class="tag">認知障礙</span><span class="tag">神經影像</span><span class="tag">抑鬱症</span><span class="tag">區鑑別診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43111001/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦴</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>新發骨質疏鬆與中老年人的認知軌跡：兩個隊列的縱向混合效應分析</h3>
+          <p class="journal-source">Bone</p>
+          <p>分析新發骨質疏鬆與中老年人認知軌跡的關聯，透過混合效應模型發現兩者可能存在的共同病理機制或風險因子。</p>
+          <div class="card-footer">
+            <span class="tag">老年醫學</span><span class="tag">骨質疏鬆</span><span class="tag">認知功能</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43110313/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>前額葉痴呆TDP-43病理在LRP10變異載體中的表現</h3>
+          <p class="journal-source">Brain pathology</p>
+          <p>描述一例攜帶LRP10 p.Arg235Cys變異的前額葉痴呆TDP-43病理個案，阐明该变异与TDP-43沉積之間的病理連結。</p>
+          <div class="card-footer">
+            <span class="tag">前顳葉失智症</span><span class="tag">TDP-43</span><span class="tag">遺傳變異</span><span class="tag">病理分類</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43107478/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👩‍💻</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>韓裔與華裔美國婦女在文化量身定制的科技型介入中的喪親體驗</h3>
+          <p class="journal-source">Dementia</p>
+          <p>探討文化量身定制的科技型介入對照護者的影響，發現介入不僅提升了自我照顧認識，也改善了文化背景下的照護體驗。</p>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">照護者</span><span class="tag">文化尾介入</span><span class="tag">電子健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43109537/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💤</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>可能失智症預防的睡眠健康：流行病學證據與機制</h3>
+          <p class="journal-source">Hypertension</p>
+          <p>綜合流行病學數據與生物學機制，論證良好睡眠衛生在失智症預防中的重要性，特別是處理血壓與睡眠障礙之間的雙向關係。</p>
+          <div class="card-footer">
+            <span class="tag">預防</span><span class="tag">睡眠</span><span class="tag">生活方式</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43109204/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🛡️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>阿茲海默症光環期的血漿膠質生物標誌物</h3>
+          <p class="journal-source">Neurobiology of disease</p>
+          <p>於阿茲海默症光環期識別出血漿膠質生物標誌物，揭示了神經炎症在疾病早期進展中的角色。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標誌</span><span class="tag">神經炎症</span><span class="tag">光環期</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43109998/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>前額葉痴呆TDP-43病理在LRP10變異載體中的表現</h3>
+          <p class="journal-source">Brain pathology</p>
+          <p>描述一例攜帶LRP10 p.Arg235Cys變異的前額葉痴呆TDP-43病理個案，阐明该变异与TDP-43沉積之間的病理連結。</p>
+          <div class="card-footer">
+            <span class="tag">前顳葉失智症</span><span class="tag">TDP-43</span><span class="tag">遺傳變異</span><span class="tag">病理分類</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43107478/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📚</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>失智症照護中的電子健康介入準備度提升：電子健康介入的敘事分析</h3>
+          <p class="journal-source">Journal of aging research</p>
+          <p>分析電子健康介入在提升失智症照護準備度方面的效果，透過敘事分析探討使用者經驗與介入設計的關鍵因子。</p>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">電子健康</span><span class="tag">照護者準備度</span><span class="tag">敘事分析</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43109049/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📈</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>阿茲海默症的頻繁模式挖掘用於人群健康數據中的早期風險信號偵測</h3>
+          <p class="journal-source">JMIR medical informatics</p>
+          <p>利用頻繁模式挖掘分析全國人群健康數據，以偵測阿茲海默症的早期風險信號，展現了大數據在失智症預測中的潛力。</p>
+          <div class="card-footer">
+            <span class="tag">預測</span><span class="tag">大數據</span><span class="tag">風險偵測</span><span class="tag">人群健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43108523/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📋</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>為什麼無法僅靠標準決定照護等級：關於老年失智症與昏 delirium 護理特殊病房的討論</h3>
+          <p class="journal-source">Journal of advanced nursing</p>
+          <p>討論在標準標準下決定失智症與昏 delirium 護理特殊病房等級的局限性，強調臨床判斷與個案評估對照護分級的重要性。</p>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">昏 delirium</span><span class="tag">照護分級</span><span class="tag">臨床判斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43108509/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🛡️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>阿茲海默症光環期的血漿膠質生物標誌物</h3>
+          <p class="journal-source">Neurobiology of disease</p>
+          <p>於阿茲海默症光環期識別出血漿膠質生物標誌物，揭示了神經炎症在疾病早期進展中的角色。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標誌</span><span class="tag">神經炎症</span><span class="tag">光環期</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43109998/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>晚鬱症認知障礙的功能網絡特徵：探索性結構-功能映射研究</h3>
+          <p class="journal-source">Psychiatry research</p>
+          <p>探討晚發抑鬱症患者的功能網絡特徵，透過結構-功能映射揭示認知障礙與腦網絡異常之間的關聯。</p>
+          <div class="card-footer">
+            <span class="tag">認知障礙</span><span class="tag">神經影像</span><span class="tag">抑鬱症</span><span class="tag">區鑑別診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43111001/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>前額葉痴呆TDP-43病理在LRP10變異載體中的表現</h3>
+          <p class="journal-source">Brain pathology</p>
+          <p>描述一例攜帶LRP10 p.Arg235Cys變異的前額葉痴呆TDP-43病理個案，阐明该变异与TDP-43沉積之間的病理連結。</p>
+          <div class="card-footer">
+            <span class="tag">前顳葉失智症</span><span class="tag">TDP-43</span><span class="tag">遺傳變異</span><span class="tag">病理分類</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43107478/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧪</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>血基生物標誌物對阿茲海默病：全自動平台上pTau217與pTau181檢測的診斷效能評估</h3>
+          <p class="journal-source">Journal of the neurological sciences</p>
+          <p>在全自動化平台上驗證pTau217與pTau181之間的診斷效能，pTau217在早期阿茲海默症篩檢中表現出優越的特異性與靈敏度。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標誌</span><span class="tag">血漿檢測</span><span class="tag">診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43110821/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">阿茲海默症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">15</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">前顳葉失智症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:53%"></div></div>
+              <span class="topic-count">8</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">失智症照護</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">6</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">生物標誌</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經影像</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">認知障礙</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:27%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">預防</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">電子健康</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">照護者</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經炎症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:13%"></div></div>
+              <span class="topic-count">2</span>
+            </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">阿茲海默症</span><span class="keyword">前顳葉失智症</span><span class="keyword">血漿生物標誌</span><span class="keyword">電子健康介入</span><span class="keyword">睡眠預防</span><span class="keyword">照護者支援</span><span class="keyword">神經影像</span><span class="keyword">Tau病理</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <span class="clinic-name">李政洋身心診所首頁</span>
+        <span class="clinic-arrow">&rarr;</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <span class="clinic-name">訂閱電子報</span>
+        <span class="clinic-arrow">&rarr;</span>
+      </a>
+      <a href="https://buymeacoffee.com/CYlee" class="clinic-link" target="_blank">
+        <span class="clinic-icon">☕</span>
+        <span class="clinic-name">Buy Me a Coffee</span>
+        <span class="clinic-arrow">&rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/dementia-research">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
