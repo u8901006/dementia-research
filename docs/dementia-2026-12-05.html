@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dementia Research &middot; 失智症研究文獻日報 &middot; 2026年12月5日</title>
+<meta name="description" content="2026年12月5日 失智症研究文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 110px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .clinic-links { gap: 8px; } .clinic-link { padding: 14px 18px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>Dementia Research &middot; 失智症研究文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月5日</span>
+        <span class="badge badge-count">📊 29 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於阿茲海默症的新生物標記研發、疾病進展機制闡明以及特殊族群（如退伍軍人、Down syndrome）的照護需求。重點包括複合生物標記分數在預測病理上的應用、plasma p-tau217在 cerebrovascular pathology 存在下的診斷準確性，以及Donanemab 在日本患者中的調劑策略。同時，研究也擴及帕金森氏痒相關認知結果、失智症照護中的疼痛管理及照顧者壓力等實務面向。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🔬</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Plasma biomarkers to detect and grade autopsy confirmed Alzheimer's disease neuropathology.</h3>
+          <p class="journal-source">Alzheimer's & dementia : the journal of the Alzheimer's Association &middot; Plasma biomarkers to detect and grade autopsy confirmed Alzheimer's disease neuropathology.</p>
+          <p>探討外周血生物標記在檢測和分級驗斷斷屍檢證實的阿茲海默症病理變化中的臨床應用潛力，顯示生物標記曲線能有效區分無認知衰減者與症狀呈現者，並在病理分級上提供定量資訊。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">疑似阿茲海默症臨床人群</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">血漿生物標記檢測</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">驗斷斷屍病理結果</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">生物標記檢測與病理分級之相關性與預測能力</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標記</span><span class="tag">診斷</span><span class="tag">預後</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43133797/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Estimating Alzheimer's disease pathology using composite plasma biomarker probability scores in COMPASS-ND.</h3>
+          <p class="journal-source">Alzheimer's & dementia : the journal of the Alzheimer's Association &middot; Estimating Alzheimer's disease pathology using composite plasma biomarker probability scores in COMPASS-ND.</p>
+          <p>利用複合血漿生物標記機率分數，在大規模人群樣本中精準估算阿茲海默症病理負擔，顯示此類分數能顯著預測脑實質阿茲海默病變，無論年齡或臨床症狀如何。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">一般大人口或高危别群</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">複合血漿生物標記分數計算</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統診斷標準或個別生物標記</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">預測阿茲海默症病理之準確度與敏感度</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標記</span><span class="tag">流行病學</span><span class="tag">預測模型</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43133795/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">⚠️</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Impact of cerebrovascular pathology in the diagnostic accuracy of CSF and plasma p-tau217.</h3>
+          <p class="journal-source">Alzheimer's & dementia : the journal of the Alzheimer's Association &middot; Impact of cerebrovascular pathology in the diagnostic accuracy of CSF and plasma p-tau217.</p>
+          <p>評估 cerebrovascular pathology（腦血管病變）對 CSF 與血漿 p-tau217 診斷準確性的影響，結果顯示血管病變可能導致 p-tau217 假陽性或準確度下降，提醒臨床醫生在解讀結果時需考慮血管因素。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">疑似阿茲海默症接受穿刺或血液檢查的患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">CSF 及血漿 p-tau217 檢測</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">考慮或不考慮血管病變狀態</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">診斷準確度（靈敏度、特異度）之差異</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標記</span><span class="tag">血管性因素</span><span class="tag">診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43132741/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🖼️</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Dual-Time-Point [(18)F]Flutemetamol PET/CT as a Combined Perfusion-Amyloid Biomarker in Amnestic Mild Cognitive Impairment: A 3-Year Longitudinal Analysis.</h3>
+          <p class="journal-source">Molecular imaging and biology &middot; Dual-Time-Point [(18)F]Flutemetamol PET/CT as a Combined Perfusion-Amyloid Biomarker in Amnestic Mild Cognitive Impairment: A 3-Year Longitudinal Analysis.</p>
+          <p>利用雙時間點 [(18)F]Flutemetamol PET/CT 作為結合外流/血流與淤積蛋白的生物標記，在輕度認知障礙患者中進行三年長期追蹤分析，顯示其在監測病程進展與區分病理變化方面具潛力。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">輕度認知障礙 (amnestic MCI) 病人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">(18)F]Flutemetamol PET/CT 影像採集</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">單一時間點採集或傳統評估方式</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">隨時間變化的淤積蛋白影像特徵與臨床認知衰退的關聯</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">神經影像</span><span class="tag">輕度認知障礙</span><span class="tag">生物標記</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43133036/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Assessment of Donanemab Modified Titration for Alzheimer's Disease in Japanese Patients Using Pharmacokinetic/Pharmacodynamic Modeling and Simulation.</h3>
+          <p class="journal-source">Journal of clinical pharmacology &middot; Assessment of Donanemab Modified Titration for Alzheimer's Disease in Japanese Patients Using Pharmacokinetic/Pharmacodynamic Modeling and Simulation.</p>
+          <p>利用藥物動力學/動力學模擬評估日本阿茲海默症患者中 Donanemab 的調劑方案，旨在平衡有效性與安全性，特別是針對不同病程階段的患者。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">日本阿茲海默症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Donanemab 調劑方案 (PK/PD 模擬)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">標準劑量或其他調劑方案</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">藥物濃度-效果關係、安全性窗口及最佳化劑量</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">藥物治療</span><span class="tag">抗淤積蛋白</span><span class="tag">臨床藥理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43127839/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">👶</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Tau burden across the Alzheimer's disease continuum in Down syndrome assessed with the second-generation tau PET tracer [(18)F]PI-2620.</h3>
+          <p class="journal-source">Alzheimer's & dementia : the journal of the Alzheimer's Association &middot; Tau burden across the Alzheimer's disease continuum in Down syndrome assessed with the second-generation tau PET tracer [(18)F]PI-2620.</p>
+          <p>利用第二代 tau PET 示蹤劑 [(18)F]PI-2620，在 Down syndrome 族群中追蹤阿茲海默症光譜中的 tau 負擔情形，提供關於早期病理發展與診斷工具在此特殊族群的應用資訊。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Down syndrome 合併阿茲海默症風險或診斷的個體</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">[(18)F]PI-2620 tau PET 採集</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統診斷或其他影像標記</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">tau 負擔分佈隨年齡/疾病進展的變化軌跡</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">Down syndrome</span><span class="tag">神經影像</span><span class="tag">生物標記</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43132739/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">🛡️</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Cognitively healthy seniors display resistant Alzheimer's disease plasma biomarker profiles.</h3>
+          <p class="journal-source">Alzheimer's & dementia : the journal of the Alzheimer's Association &middot; Cognitively healthy seniors display resistant Alzheimer's disease plasma biomarker profiles.</p>
+          <p>發現一群認知正常的老年人具有抵抗阿茲海默症病理變化的血漿生物標記畫像，揭示了潛在的保護機制或韌性因素，為認知衰減的預防研究提供新思路。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">認知正常的老年人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">分析血漿生物標記特徵</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">典型阿茲海默症患者或有風險者</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">生物標記特徵與認知狀態的異常關聯分析</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標記</span><span class="tag">認知韌性</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43133761/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#8</span>
+            <span class="emoji-icon">📏</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Age-specific reference curves for plasma biomarkers of neurodegeneration.</h3>
+          <p class="journal-source">Alzheimer's & dementia : the journal of the Alzheimer's Association &middot; Age-specific reference curves for plasma biomarkers of neurodegeneration.</p>
+          <p>建立血漿退行性神經標記的年齡特異參考曲線，解決了不同年齡群體間比較的生物學差異問題，提升了生物標記在不同年齡段的解讀精準度。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">不同年齡層的成年人/老年人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">建立年齡特異參考曲線</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統固定陰性/陽性陣列</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">提升生物標記在不同年齡群體中的特異靈敏度</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標記</span><span class="tag">年齡調整</span><span class="tag">臨床標準</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43133773/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Plasma biomarkers to detect and grade autopsy confirmed Alzheimer's disease neuropathology.</h3>
+          <p class="journal-source">Alzheimer's & dementia : the journal of the Alzheimer's Association</p>
+          <p>探討外周血生物標記在檢測和分級驗斷斷屍檢證實的阿茲海默症病理變化中的臨床應用潛力。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標記</span><span class="tag">診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43133797/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Estimating Alzheimer's disease pathology using composite plasma biomarker probability scores in COMPASS-ND.</h3>
+          <p class="journal-source">Alzheimer's & dementia : the journal of the Alzheimer's Association</p>
+          <p>利用複合血漿生物標記機率分數，在大規模人群樣本中精準估算阿茲海默症病理負擔。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標記</span><span class="tag">預測模型</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43133795/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚠️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Impact of cerebrovascular pathology in the diagnostic accuracy of CSF and plasma p-tau217.</h3>
+          <p class="journal-source">Alzheimer's & dementia : the journal of the Alzheimer's Association</p>
+          <p>評估 cerebrovascular pathology 影響 p-tau217 的診斷準確性。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標記</span><span class="tag">血管性因素</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43132741/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🖼️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Dual-Time-Point [(18)F]Flutemetamol PET/CT as a Combined Perfusion-Amyloid Biomarker in Amnestic Mild Cognitive Impairment: A 3-Year Longitudinal Analysis.</h3>
+          <p class="journal-source">Molecular imaging and biology</p>
+          <p>利用雙時間點 PET 影像作為結合血流與淤積蛋白的生物標記，於輕度認知障礙患者進行三年追蹤。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">神經影像</span><span class="tag">輕度認知障礙</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43133036/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Assessment of Donanemab Modified Titration for Alzheimer's Disease in Japanese Patients Using Pharmacokinetic/Pharmacodynamic Modeling and Simulation.</h3>
+          <p class="journal-source">Journal of clinical pharmacology</p>
+          <p>利用 PK/PD 模擬評估日本患者中 Donanemab 的調劑方案。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">藥物治療</span><span class="tag">抗淤積蛋白</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43127839/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👶</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Tau burden across the Alzheimer's disease continuum in Down syndrome assessed with the second-generation tau PET tracer [(18)F]PI-2620.</h3>
+          <p class="journal-source">Alzheimer's & dementia : the journal of the Alzheimer's Association</p>
+          <p>利用 [(18)F]PI-2620 輪標 PET，在 Down syndrome 族群中追蹤阿茲海默症光譜中的 tau 負擔。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">Down syndrome</span><span class="tag">神經影像</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43132739/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🛡️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Cognitively healthy seniors display resistant Alzheimer's disease plasma biomarker profiles.</h3>
+          <p class="journal-source">Alzheimer's & dementia : the journal of the Alzheimer's Association</p>
+          <p>發現認知正常老年人具有抵抗阿茲海默症病理變化的血漿畫像，揭示保護機制。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標記</span><span class="tag">認知韌性</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43133761/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📏</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Age-specific reference curves for plasma biomarkers of neurodegeneration.</h3>
+          <p class="journal-source">Alzheimer's & dementia : the journal of the Alzheimer's Association</p>
+          <p>建立血漿退行性神經標記的年齡特異參考曲線，提升不同年齡群體解讀精準度。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標記</span><span class="tag">年齡調整</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43133773/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Subtle Cognitive Decline Phenotypes and Associations With Biomarkers and Dementia Risk in the Atherosclerosis Risk in Communities Study.</h3>
+          <p class="journal-source">Neurology</p>
+          <p>在 Atherosclerosis Risk in Communities Study 中，探討微小認知衰退型態與生物標記及痴呆風險的關聯。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">認知評估</span><span class="tag">危險因子</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43131266/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩺</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Type 2 diabetes-associated cognitive impairment: epidemiology, risk factors, pathophysiology, clinical features, diagnosis, and management.</h3>
+          <p class="journal-source">Molecular biomedicine</p>
+          <p>綜述 2型糖尿病相關認知障礙的流行病學、風險因子、病理生理機制、臨床特徵、診斷與管理。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">血管性失智症</span><span class="tag">風險因子</span><span class="tag">管理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43130924/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚠️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Impact of cerebrovascular pathology in the diagnostic accuracy of CSF and plasma p-tau217.</h3>
+          <p class="journal-source">Alzheimer's & dementia : the journal of the Alzheimer's Association</p>
+          <p>評估 cerebrovascular pathology 影響 p-tau217 的診斷準確性。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標記</span><span class="tag">血管性因素</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43132741/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩹</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>When Pain is Not Priority: Reforming Trauma Care for Patients With Dementia.</h3>
+          <p class="journal-source">Pain management nursing : official journal of the American Society of Pain Management Nurses</p>
+          <p>探討失智症患者創傷護理中止痛優先級的問題，提出改革方案以改善疼痛管理。</p>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">BPSD</span><span class="tag">照顧者</span><span class="tag">疼痛管理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43132658/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👨‍👩‍👧‍👦</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Partner well-being before and after a person with dementia's permanent nursing home admission.</h3>
+          <p class="journal-source">Journal of Alzheimer's disease : JAD</p>
+          <p>探討照顧者在失智症患者永久性安養前後的幸福感變化與相關因素。</p>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">照顧者</span><span class="tag">心理健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43129875/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📈</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>The metabolic buffer: Identifying structural thresholds in Alzheimer's disease using XGBoost survival analysis.</h3>
+          <p class="journal-source">Journal of Alzheimer's disease : JAD</p>
+          <p>利用 XGBoost 生存分析，在阿茲海默症中識別代謝緩衝中的結構臨界點。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標記</span><span class="tag">影像分析</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43129874/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Diagnostic concordance of cerebrospinal fluid biomarkers with PET imaging in Alzheimer's disease and mild cognitive impairment.</h3>
+          <p class="journal-source">Journal of Alzheimer's disease : JAD</p>
+          <p>評估 CSF 生物標記與 PET 影像在阿茲海默症與輕度認知障礙中的一致性。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標記</span><span class="tag">神經影像</span><span class="tag">診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43129868/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚡</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Safety Profile of Transcranial Magnetic Stimulation in Patients with Non-Alzheimer's dementias and related cognitive disorders: A Systematic Review.</h3>
+          <p class="journal-source">European neurology</p>
+          <p>系統綜述經皮頭磁刺激在非阿茲海默症痴呆患者中的安全性。</p>
+          <div class="card-footer">
+            <span class="tag">非阿茲海默症痴呆</span><span class="tag">神經調節</span><span class="tag">安全性</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43131069/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📁</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Rationale, Design, and Cohort Characteristics of a Dutch Family-Based Biobank Resource for Dementia Research.</h3>
+          <p class="journal-source">JAMA network open</p>
+          <p>介紹一個荷蘭家族為本的失智症研究生物銀行資源的設計與族群特徵。</p>
+          <div class="card-footer">
+            <span class="tag">失智症研究</span><span class="tag">生物銀行</span><span class="tag">研究資源</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43131045/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🇹🇼</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Dispersion of neuropsychological data in subjective cognitive decline and MCI: A retrospective registry study in Taiwan.</h3>
+          <p class="journal-source">Journal of neuropsychology</p>
+          <p>利用台灣註冊檔案，主觀認知下降與輕度認知障礙於神經心理數據分散度的比較研究。</p>
+          <div class="card-footer">
+            <span class="tag">主觀認知下降</span><span class="tag">輕度認知障礙</span><span class="tag">台灣族群</span><span class="tag">認知評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43131009/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Angiotensin Signaling in Astrocytes: Mechanisms, Disease Relevance, and Therapeutic Potential.</h3>
+          <p class="journal-source">Neurochemical research</p>
+          <p>探討 肾素-血管紧张素 系統在星形胶质细胞中的機制、疾病相關性與治療潛力。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">神經科學</span><span class="tag">治療靶點</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43130918/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>The LBX2-AS1/miR-152-3p Axis Contributes to Cognitive Impairment in Alzheimer's Disease by Regulating Apoptosis, Oxidative Stress, and Tau Phosphorylation.</h3>
+          <p class="journal-source">Neurochemical research</p>
+          <p>探討 LBX2-AS1/miR-152-3p 軸在阿茲海默症認知障礙中透過調節凋亡、氧化壓力與 Tau fos 磷酸化的機制。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">分子機制</span><span class="tag">實驗研究</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43130620/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👨‍👩‍👧‍👦</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Partner well-being before and after a person with dementia's permanent nursing home admission.</h3>
+          <p class="journal-source">Journal of Alzheimer's disease : JAD</p>
+          <p>探討照顧者在失智症患者永久性安養前後的幸福感變化。</p>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">照顧者</span><span class="tag">心理健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43129875/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">阿茲海默症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">52</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">生物標記</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:73%"></div></div>
+              <span class="topic-count">38</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經影像</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:29%"></div></div>
+              <span class="topic-count">15</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">失智症照護</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:15%"></div></div>
+              <span class="topic-count">8</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">藥物治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:13%"></div></div>
+              <span class="topic-count">7</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">血管性失智症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:10%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">路易體失智症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">額顳葉失智症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:4%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">輕度認知障礙</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:12%"></div></div>
+              <span class="topic-count">6</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">照顧者</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:10%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">認知評估</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">睡眠</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:4%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">老年精神醫學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:4%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經科學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">失智症篩檢</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">類澱粉蛋白</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:12%"></div></div>
+              <span class="topic-count">6</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">濤蛋白</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:10%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經發炎</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+              <span class="topic-count">3</span>
+            </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">阿茲海默症</span><span class="keyword">生物標記</span><span class="keyword">影像診斷</span><span class="keyword">抗淤積蛋白治療</span><span class="keyword">照顧者壓力</span><span class="keyword">認知韌性</span><span class="keyword">血管性因素</span><span class="keyword">個體化醫療</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <span class="clinic-name">李政洋身心診所首頁</span>
+        <span class="clinic-arrow">&rarr;</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <span class="clinic-name">訂閱電子報</span>
+        <span class="clinic-arrow">&rarr;</span>
+      </a>
+      <a href="https://buymeacoffee.com/CYlee" class="clinic-link" target="_blank">
+        <span class="clinic-icon">☕</span>
+        <span class="clinic-name">Buy Me a Coffee</span>
+        <span class="clinic-arrow">&rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/dementia-research">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
