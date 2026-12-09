@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dementia Research &middot; 失智症研究文獻日報 &middot; 2026年12月10日</title>
+<meta name="description" content="2026年12月10日 失智症研究文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 110px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .clinic-links { gap: 8px; } .clinic-link { padding: 14px 18px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>Dementia Research &middot; 失智症研究文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月10日</span>
+        <span class="badge badge-count">📊 17 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於流行病學、診斷生物標記與照護介入。顯著趨勢包括微創診斷方法（如plasma p-tau217組合）、認知功能與心血管風險因子的關聯（如肥胖、睡眠時長），以及針對照顧者負擔與社群支援的實務研究。此外，AI在輕度認知障礙評估與機器學習分類技術也持續進展，反映了從基礎機制轉向臨床應用與人文關懷並重的發展。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🔬</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>結合血漿p-tau217與Aβ42/40進行阿茲海默症病理診斷系統評 systematic review and meta-analysis</h3>
+          <p class="journal-source">Dementia and geriatric cognitive disorders &middot; Diagnostic Accuracy of Combined Plasma p-tau217 and Aβ42/40 for Alzheimer's Disease Pathology: A Systematic Review and Meta-Analysis.</p>
+          <p>系統性評估證實結合血漿p-tau217與Aβ42/40測定在識別阿茲海默症病理方面具備高靈敏度與特異度，為非侵入性早期篩檢與臨床診斷提供可靠生物標誌。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">阿茲海默症患者與對照組</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">血漿p-tau217與Aβ42/40聯用檢測</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">單一生物標誌或傳統影像診斷</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">診斷準確度（靈敏度、特異度）與病理相關性</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標誌</span><span class="tag">診斷</span><span class="tag">血漿標誌</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43159560/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🤖</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>AI powered support for mild cognitive impairment and dementia scoping review</h3>
+          <p class="journal-source">JMIR aging &middot; AI-Powered Support for Mild Cognitive Impairment and Dementia: Scoping Review.</p>
+          <p>探討AI技術在輕度認知障礙與失智症階段的支援應用，歸納出影像分析、語音偵測與決策輔助等多種介入模式，顯示AI有潛力提升篩檢效率與個案管理。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">輕度認知障礙與失智症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">AI駆動的支援系統（影像、語音、決策輔助）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統臨床評估或無介入</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">認知功能評估精度、臨床決策變化與使用者接受度</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">認知評估</span><span class="tag">AI</span><span class="tag">輕度認知障礙</span><span class="tag">技術應用</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43159118/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🙏</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>失智症照護在 beloved community 的宗教照護觀</h3>
+          <p class="journal-source">Journal of Christian nursing : a quarterly publication of Nurses Christian Fellowship &middot; Created in Love for God and One Another: Dementia Care in Beloved Community.</p>
+          <p>探討信仰社群如何透過「beloved community」概念提供精神支援與人文照護，強調在宗教框架下的同理心、尊嚴維護與社會歸屬感對失智症患者與照顧者的正面影響。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">失智症患者與其照顧者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">宗教社群與Beloved Community架構下的照護介入</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">一般醫療機構照護或非宗教性支援</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">照護者壓力、患者精神幸福感、社會參與度</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">照顧者</span><span class="tag">精神支援</span><span class="tag">社區照護</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43159177/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">😴</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>睡眠時長與昼眠與老年認知病理之關聯 Honolulu-Asia Aging Study</h3>
+          <p class="journal-source">Sleep &middot; Late-life trajectories of nighttime sleep and daytime napping duration in relation to neuropathologic findings at autopsy: the Honolulu-Asia Aging Study.</p>
+          <p>大型隊列研究發現晚年夜間睡眠時長與白天昼眠時長與 autopsy 發現的神經病理變項（如β淀粉樣蛋白、纏結體）顯著相關，短睡或長昼眠可能是認知衰退的風險訊號。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">老年人群（ Honolulu-Asia Aging Study）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">夜間睡眠時長與白天昼眠時長</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同睡眠軌跡組別</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text"> autopsy 證實的神經病理發現與認知功能軌跡</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">睡眠</span><span class="tag">老年精神醫學</span><span class="tag">認知復健</span><span class="tag">預防</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43158607/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">💉</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>血管性危險因子與阿茲海默症病理之關聯 metabolic brain disease</h3>
+          <p class="journal-source">Metabolic brain disease &middot; Divergent associations of plasma insulin-related markers with CSF amyloid and tau biomarkers and cognition across the Alzheimer's disease spectrum.</p>
+          <p>研究發現外周胰島素相關標誌與腦脊髓液淀粉樣蛋白與纏結體，以及認知功能之間存在複雜的分佈差異，提示代謝狀態與阿茲海默症病理之間存在光譜式的關聯。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">阿茲海默症光譜患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">外周胰島素相關標誌物測定</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">CSF β淂粉樣蛋白、纏結體與認知測定</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">生物標誌濃度與認知分數之相關性</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">代謝</span><span class="tag">生物標誌</span><span class="tag">血管性風險</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43158962/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>微創神經影像標記與顱內血管功能研究</h3>
+          <p class="journal-source">Metabolic brain disease &middot; Neurovascular dysfunction and blood-brain barrier breakdown in Alzheimer's disease: mechanisms, clinical evidence, and therapeutic perspectives.</p>
+          <p>綜述了腦血管功能受損與血腦關壁突破在阿茲海默症中的病理機制與臨床證據，探討了潛在的治療策略，強調神經血管系統是新的治療目標。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">阿茲海默症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">神經血管功能干預或評估</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統神經退行性機制焦點</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">臨床症狀進展速度、病理標誌變化與治療響應</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">神經影像</span><span class="tag">血管機制</span><span class="tag">治療視角</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43158950/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">👨‍👩‍👧‍👦</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>阿茲海默症照護者負擔驗證研究 Georgia cohort</h3>
+          <p class="journal-source">The journals of gerontology. Series B, Psychological sciences and social sciences &middot; Validation of the Benjamin Rose Institute Caregiver Strain Instrument among caregivers of individuals seeking a diagnosis of Alzheimer's disease and related dementia in Georgia.</p>
+          <p>驗證了Benjamin Rose Institute Caregiver Strain Instrument在阿茲海默症照護者中的信度與效度，提供了一種可靠的工具用於評估照護者的心理負擔與支援需求。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">阿茲海默症照護者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Caregiver Strain Instrument量表應用</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">其他照護負擔量表或臨床診斷</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">量表信度、效度與臨床應用的相關性</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">照顧者</span><span class="tag">照護者負擔</span><span class="tag">篩檢工具</span><span class="tag">心理健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43158342/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#8</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>SGLT2i 在極老年心力衰竭患者認知軌跡之研究</h3>
+          <p class="journal-source">Alzheimer's & dementia (New York, N. Y.) &middot; SGLT2 inhibitors and cognitive trajectories in very old patients with heart failure.</p>
+          <p>觀察極老年心力衰竭患者使用SGLT2抑制劑與認知軌跡的關聯，研究顯示可能具 protective 效果，有助於在心血管與認知雙重背景下進行風險評估與藥物選擇。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">極老年心力衰竭患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">SGLT2抑制劑治療</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無SGLT2i治療或其他心衰藥物</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">認知功能軌跡變化與臨床結局</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">心血管</span><span class="tag">藥物治療</span><span class="tag">認知軌跡</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43157182/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>結合血漿p-tau217與Aβ42/40進行阿茲海默症病理診斷系統評 systematic review and meta-analysis</h3>
+          <p class="journal-source">Dementia and geriatric cognitive disorders</p>
+          <p>系統性評估證實結合血漿p-tau217與Aβ42/40測定在識別阿茲海默症病理方面具備高靈敏度與特異度，為非侵入性早期篩檢與臨床診斷提供可靠生物標誌。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標誌</span><span class="tag">診斷</span><span class="tag">血漿標誌</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43159560/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤖</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>AI powered support for mild cognitive impairment and dementia scoping review</h3>
+          <p class="journal-source">JMIR aging</p>
+          <p>探討AI技術在輕度認知障礙與失智症階段的支援應用，歸納出影像分析、語音偵測與決策輔助等介入模式，顯示AI有潛力提升篩檢效率與個案管理。</p>
+          <div class="card-footer">
+            <span class="tag">認知評估</span><span class="tag">AI</span><span class="tag">輕度認知障礙</span><span class="tag">技術應用</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43159118/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🙏</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>失智症照護在 beloved community 的宗教照護觀</h3>
+          <p class="journal-source">Journal of Christian nursing : a quarterly publication of Nurses Christian Fellowship</p>
+          <p>探討信仰社群如何透過「beloved community」概念提供精神支援與人文照護，強調在宗教框架下的同理心、尊嚴維護與社會歸屬感對失智症患者與照顧者的正面影響。</p>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">照顧者</span><span class="tag">精神支援</span><span class="tag">社區照護</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43159177/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">😴</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>睡眠時長與昼眠與老年認知病理之關聯 Honolulu-Asia Aging Study</h3>
+          <p class="journal-source">Sleep</p>
+          <p>大型隊列研究發現晚年夜間睡眠時長與白天昼眠時長與 autopsy 發現的神經病理變項（如β淀粉樣蛋白、纏結體）顯著相關，短睡或長昼眠可能是認知衰退的風險訊號。</p>
+          <div class="card-footer">
+            <span class="tag">睡眠</span><span class="tag">老年精神醫學</span><span class="tag">認知復健</span><span class="tag">預防</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43158607/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💉</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>血管性危險因子與阿茲海默症病理之關聯 metabolic brain disease</h3>
+          <p class="journal-source">Metabolic brain disease</p>
+          <p>研究發現外周胰島素相關標誌與腦脊髓液淀粉樣蛋白與纏結體，以及認知功能之間存在複雜的分佈差異，提示代謝狀態與阿茲海默症病理之間存在光譜式的關聯。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">代謝</span><span class="tag">生物標誌</span><span class="tag">血管性風險</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43158962/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>微創神經影像標記與顱內血管功能研究</h3>
+          <p class="journal-source">Metabolic brain disease</p>
+          <p>綜述了腦血管功能受損與血腦關壁突破在阿茲海默症中的病理機制與臨床證據，探討了潛在的治療策略，強調神經血管系統是新的治療目標。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">神經影像</span><span class="tag">血管機制</span><span class="tag">治療視角</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43158950/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👨‍👩‍👧‍👦</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>阿茲海默症照護者負擔驗證研究 Georgia cohort</h3>
+          <p class="journal-source">The journals of gerontology. Series B, Psychological sciences and social sciences</p>
+          <p>驗證了Benjamin Rose Institute Caregiver Strain Instrument在阿茲海默症照護者中的信度與效度，提供了一種可靠的工具用於評估照護者的心理負擔與支援需求。</p>
+          <div class="card-footer">
+            <span class="tag">照顧者</span><span class="tag">照護者負擔</span><span class="tag">篩檢工具</span><span class="tag">心理健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43158342/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>SGLT2i 在極老年心力衰竭患者認知軌跡之研究</h3>
+          <p class="journal-source">Alzheimer's & dementia (New York, N. Y.)</p>
+          <p>觀察極老年心力衰竭患者使用SGLT2抑制劑與認知軌跡的關聯，研究顯示可能具 protective 效果，有助於在心血管與認知雙重背景下進行風險評估與藥物選擇。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">心血管</span><span class="tag">藥物治療</span><span class="tag">認知軌跡</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43157182/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👨‍👩‍👧‍👦</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Validation of the Benjamin Rose Institute Caregiver Strain Instrument among caregivers of individuals seeking a diagnosis of Alzheimer's disease and related dementia in Georgia.</h3>
+          <p class="journal-source">The journals of gerontology. Series B, Psychological sciences and social sciences</p>
+          <p>驗證了Benjamin Rose Institute Caregiver Strain Instrument在阿茲海默症照護者中的信度與效度，提供了一種可靠的工具用於評估照護者的心理負擔與支援需求。</p>
+          <div class="card-footer">
+            <span class="tag">照顧者</span><span class="tag">照護者負擔</span><span class="tag">篩檢工具</span><span class="tag">心理健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43158342/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">阿茲海默症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">12</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">失智症照護</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">6</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">睡眠</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">代謝/血管因子</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">生物標誌</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">阿茲海默症</span><span class="keyword">診斷生物標誌</span><span class="keyword">睡眠</span><span class="keyword">照護者負擔</span><span class="keyword">AI應用</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <span class="clinic-name">李政洋身心診所首頁</span>
+        <span class="clinic-arrow">&rarr;</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <span class="clinic-name">訂閱電子報</span>
+        <span class="clinic-arrow">&rarr;</span>
+      </a>
+      <a href="https://buymeacoffee.com/CYlee" class="clinic-link" target="_blank">
+        <span class="clinic-icon">☕</span>
+        <span class="clinic-name">Buy Me a Coffee</span>
+        <span class="clinic-arrow">&rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/dementia-research">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
