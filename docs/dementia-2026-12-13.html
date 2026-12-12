@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dementia Research &middot; 失智症研究文獻日報 &middot; 2026年12月13日</title>
+<meta name="description" content="2026年12月13日 失智症研究文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 110px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .clinic-links { gap: 8px; } .clinic-link { padding: 14px 18px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>Dementia Research &middot; 失智症研究文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月13日</span>
+        <span class="badge badge-count">📊 16 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於認知衰退之預防性策略與多模態診斷技術的整合。顯著趨勢包括：1) 以童年時期啟動之全生命週期認知健康教育，作為延緩症狀的關鍵；2) 血漿代謝物與遺傳標記在個體化風險評估上的潛力；3) 牙齒與腦部 MRI 體積之關聯暴露了口腔健康與認知功能之間的隱蔽連結。此外，non-pharmacological 介入（如自然導向意象）在情緒調節上的應用正獲得臨床驗證。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Brain health education beginning in childhood: rethinking dementia prevention through a life course lens.</h3>
+          <p class="journal-source">The Lancet. Healthy Longevity &middot; Brain health education beginning in childhood: rethinking dementia prevention through a life course lens.</p>
+          <p>童年期啟動認知健康教育是延緩痴呆的關鍵跨生命週期策略。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">一般人群（跨生命週期）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">認知健康教育</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無介入/傳統醫療</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">認知功能保存與痴رن遲延風險降低</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">認知復健</span><span class="tag">預防</span><span class="tag">阿茲海默症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43172226/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">💉</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Circulating metabolites, dementia risk, and modifiable risk factors: a prospective cohort and Mendelian randomisation study.</h3>
+          <p class="journal-source">EBioMedicine &middot; Circulating metabolites, dementia risk, and modifiable risk factors: a prospective cohort and Mendelian randomisation study.</p>
+          <p>血漿代謝物譜系可預測失智症風險，並明確可改善因子與其關聯。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">一般成年人 cohort</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">代謝物分析與風險因子修飾</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">對照組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">提高失智症風險預測準確度；識別可改善之生活方式因子</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">生物標記</span><span class="tag">預防</span><span class="tag">血管性失智症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43172077/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🦷</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Associations of Natural and Denture-Replaced Teeth with Diet, Brain MRI Measures, and Dementia in Older Japanese Adults: A Cross-Sectional Study.</h3>
+          <p class="journal-source">Nutrients &middot; Associations of Natural and Denture-Replaced Teeth with Diet, Brain MRI Measures, and Dementia in Older Japanese Adults: A Cross-Sectional Study.</p>
+          <p>保留天然牙或使用義齒與飲食模式、腦部MRI量測及痴呆風險呈顯著相關。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">日裔老年人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">口腔健康狀態（天然牙/義齒）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無對照（橫斷面研究）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">牙齒狀態影響腦容積與認知功能，建議維護口腔健康以保護腦健康。</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">失智症照護</span><span class="tag">預防</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43175072/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🔬</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>CTRP4 as a key mediator linking the sTREM1/sTREM2 ratio to Alzheimer's disease pathology and cognition.</h3>
+          <p class="journal-source">Psychiatry Research &middot; CTRP4 as a key mediator linking the sTREM1/sTREM2 ratio to Alzheimer's disease pathology and cognition.</p>
+          <p>CTRP4 作為 sTREM1/sTREM2 比例與阿茲海默病病理與認知功能之間的關鍵媒介。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">阿茲海默症患者/風險群</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">生物標記分析（CTRP4, sTREM1/sTREM2）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">病理比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">釐清阿茲海默症發病機制，潛在為新藥物治療目標。</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標記</span><span class="tag">類澱粉蛋白</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43172013/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">💬</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Social, clinical and biological aspects of dementia: From reducing stigma to optimizing diagnosis.</h3>
+          <p class="journal-source">International Psychogeriatrics &middot; Social, clinical and biological aspects of dementia: From reducing stigma to optimizing diagnosis.</p>
+          <p>整合社會、臨床與生物學面向，以減少污名化與優化痴呆診斷。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">痴患與一般人群</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">減少污名化介入與診斷優化</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統診斷方式</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">改善患者生活品質與早期診斷率</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">認知評估</span><span class="tag">預防</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43173056/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">📚</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Brain health education beginning in childhood: rethinking dementia prevention through a life course lens.</h3>
+          <p class="journal-source">The Lancet. Healthy Longevity &middot; Brain health education beginning in childhood: rethinking dementia prevention through a life course lens.</p>
+          <p>童年期認知健康教育作為跨生命週期痴呆預防核心策略。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">學齡前/學童</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">認知健康教育</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無教育介入</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">長期認知功能保護與痴呆發病風險降低</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">預防</span><span class="tag">認知復健</span><span class="tag">阿茲海默症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43172226/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📝</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Beyond writing together: reflections and recommendations on co-authoring scientific publications with public contributors.</h3>
+          <p class="journal-source">Research involvement and engagement</p>
+          <p>科學出版物與公眾貢獅者共同撰寫之反思與建議。</p>
+          <div class="card-footer">
+            <span class="tag">研究方法</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43173503/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧪</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Deciphering Alzheimer's Disease Pathogenesis: An Integrated Assessment of Preclinical Modelling Strategies.</h3>
+          <p class="journal-source">Ageing Research Reviews</p>
+          <p>綜合評估阿茲海默症預臨床模型策略。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">神經科學</span><span class="tag">模型研究</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43172339/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Navigating the NIA LINKAGE enclave: lessons learned from accessing linked Medicare and cohort study data for aging research.</h3>
+          <p class="journal-source">The Gerontologist</p>
+          <p>從連結Medicare與 cohort study 資料進行老化研究之心得。</p>
+          <div class="card-footer">
+            <span class="tag">研究方法</span><span class="tag">數據分析</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43173257/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌿</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Nature-Guided Imagery for Mood and Affective Regulation in Older Adults with Dementia: A Multiple Single - Case Study.</h3>
+          <p class="journal-source">Clinical Gerontologist</p>
+          <p>自然導向意象於老年痴呆患者情緒調節之單病案研究。</p>
+          <div class="card-footer">
+            <span class="tag">非藥物治療</span><span class="tag">BPSD</span><span class="tag">失智症照護</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43177735/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏃</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Investigating the association of physical activity and muscular fitness with structural brain changes and cognitive performance.</h3>
+          <p class="journal-source">Neurological Research and Practice</p>
+          <p>檢視體能活動與肌肉體適能與腦部結構變化及認知表現之關聯。</p>
+          <div class="card-footer">
+            <span class="tag">認知復健</span><span class="tag">預防</span><span class="tag">阿茲海默症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43173449/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💬</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Social, clinical and biological aspects of dementia: From reducing stigma to optimizing diagnosis.</h3>
+          <p class="journal-source">International Psychogeriatrics</p>
+          <p>整合社會、臨床與生物學面向，以減少污名化與優化痴呆診斷。</p>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">認知評估</span><span class="tag">預防</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43173056/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤖</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Vision-Language-guided Granularity Alignment and balanced fusion for multimodal brain data.</h3>
+          <p class="journal-source">Medical Image Analysis</p>
+          <p>視覺語言導向之粒度對齊與多模態腦部資料平衡融合。</p>
+          <div class="card-footer">
+            <span class="tag">神經影像</span><span class="tag">AI</span><span class="tag">技術發展</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43171995/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🚑</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Intravesical knotting of a urinary catheter in a 93-year-old female patient with severe Alzheimer disease: A case report.</h3>
+          <p class="journal-source">Medicine</p>
+          <p>93歲重度阿茲海默病女病患尿管內打結個案報告。</p>
+          <div class="card-footer">
+            <span class="tag">BPSD</span><span class="tag">失智症照護</span><span class="tag">個案報告</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43172236/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Analysis of monovalent and divalent copper ions in urine based on surface-enhanced Raman scattering.</h3>
+          <p class="journal-source">Biosensors & Bioelectronics</p>
+          <p>基於表面增強拉曼散射分析尿液單價與價價銅離子。</p>
+          <div class="card-footer">
+            <span class="tag">生物標記</span><span class="tag">診斷技術</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43171720/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💉</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Skin Autofluorescence-Derived Advanced Glycation End Products and Vascular Function in a Population-Based Cohort: Associations Adjusted for Previous COVID-19 History.</h3>
+          <p class="journal-source">Journal of Clinical Medicine</p>
+          <p>皮膚自體蛍光導致的高級糖化終產物與血管功能之關聯，並調整過往COVID-19病史。</p>
+          <div class="card-footer">
+            <span class="tag">血管健康</span><span class="tag">代謝疾病</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43175524/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">阿茲海默症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">失智症照護</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:80%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">預防</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:60%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">認知復健</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">生物標記</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">阿茲海默症</span><span class="keyword">預防</span><span class="keyword">生物標記</span><span class="keyword">認知復健</span><span class="keyword">失智症照護</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <span class="clinic-name">李政洋身心診所首頁</span>
+        <span class="clinic-arrow">&rarr;</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <span class="clinic-name">訂閱電子報</span>
+        <span class="clinic-arrow">&rarr;</span>
+      </a>
+      <a href="https://buymeacoffee.com/CYlee" class="clinic-link" target="_blank">
+        <span class="clinic-icon">☕</span>
+        <span class="clinic-name">Buy Me a Coffee</span>
+        <span class="clinic-arrow">&rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/dementia-research">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
