@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dementia Research &middot; 失智症研究文獻日報 &middot; 2026年12月18日</title>
+<meta name="description" content="2026年12月18日 失智症研究文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 110px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .clinic-links { gap: 8px; } .clinic-link { padding: 14px 18px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>Dementia Research &middot; 失智症研究文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月18日</span>
+        <span class="badge badge-count">📊 31 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於認知衰退之早期篩檢、生活方式介入及新生物標記研發。顯著趨勢包括：1) 擴大認知障礙診斷範圍至50-65歲族群；2) 電子遊戲與社交機器人等遊戲化介入之功效驗證；3) 腸菌群與血脈屏障關係之機制探討；4) 精準醫學與生物標記在分類與預測上的進展。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🎮</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>A game-based screening for mild cognitive impairment: feasibility, concurrent validity, and diagnostic accuracy in older adults.</h3>
+          <p class="journal-source">Aging & mental health &middot; A game-based screening for mild cognitive impairment: feasibility, concurrent validity, and diagnostic accuracy in older adults.</p>
+          <p>驗證一款遊戲化認知篩檢工具在老年人中之可行性、共同時效性與診斷準確性，提供一種非傳統、高參與度的認知評估新選項。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">老年人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">遊戲化認知篩檢</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統量表或臨床診斷</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">診斷準確性提升與操作可行性</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">失智症篩檢</span><span class="tag">輕度認知障礙</span><span class="tag">認知評估</span><span class="tag">非藥物治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43207617/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">😴</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Nonpharmacologic Sleep Interventions for Persons Living With Dementia and Their Caregivers: A Systematic Review and Meta-Analysis.</h3>
+          <p class="journal-source">Journal of the American Medical Directors Association &middot; Nonpharmacologic Sleep Interventions for Persons Living With Dementia and Their Caregivers: A Systematic Review and Meta-Analysis.</p>
+          <p>系統綜述與Meta分析證實非藥物睡眠介入能顯著改善失智症患者與照顧者的睡眠品質，證明其在症狀管理上的實質效益。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">失智症患者與照顧者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">非藥物睡眠介入</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">常規護理或安慰劑</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">睡眠品質改善與BPSD減少</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">睡眠</span><span class="tag">BPSD</span><span class="tag">照顧者</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43205051/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🗺️</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Beyond Geography: A Qualitative Yarning Study of Place in Dementia Diagnosis and Care With Aboriginal and Torres Strait Islander Peoples.</h3>
+          <p class="journal-source">Dementia (London, England) &middot; Beyond Geography: A Qualitative Yarning Study of Place in Dementia Diagnosis and Care With Aboriginal and Torres Strait Islander Peoples.</p>
+          <p>運用「Yarning」方法探討土著人民對失智症診斷與照護中「地點」與歸屬感的意涵，揭示文化適應性診斷之必要性。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">土著失智症患者及其照顧者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">質性對話法（Yarning）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統西方診斷模式</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">更文化敏感的診斷與照護路徑</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">文化醫療</span><span class="tag">原住民健康</span><span class="tag">診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43207220/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🧬</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Precision medicine in Alzheimer's Disease: Current challenges, emerging biomarkers, and strategies for personalized diagnosis and prevention-A systematic review.</h3>
+          <p class="journal-source">The journal of prevention of Alzheimer's disease &middot; Precision medicine in Alzheimer's Disease: Current challenges, emerging biomarkers, and strategies for personalized diagnosis and prevention-A systematic review.</p>
+          <p>綜述精準醫學在阿茲海默症上的現狀，整理新興生物標記與個人化診斷預防策略，點出目前的實踐瓶頸。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">阿茲海默症患者或高風險族群</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">精準醫學策略與生物標記</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統一刀切診斷</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">診斷精準度與預防策略提升</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標記</span><span class="tag">精準醫學</span><span class="tag">預防</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43204946/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">💻</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Engagement Strategies in Virtual Group Cognitive Stimulation Therapy: A Thematic Analysis of Video Observations and Interviews With People With Dementia, Family Caregivers, and Group Facilitators.</h3>
+          <p class="journal-source">Dementia (London, England) &middot; Engagement Strategies in Virtual Group Cognitive Stimulation Therapy: A Thematic Analysis of Video Observations and Interviews With People With Dementia, Family Caregivers, and Group Facilitators.</p>
+          <p>分析虛擬群組認知刺激治療的參與度策略，透過影像觀察與訪談，提供設計遠端認知干預的實務指南。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">失智症患者、家屬照顧者與治療師</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">虛擬群組認知刺激治療</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">線上認知訓練或傳統面對面治療</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">治療參與度與效果維持</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">非藥物治療</span><span class="tag">認知復健</span><span class="tag">照顧者</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43204867/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">📋</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Development and 18-Month Evaluation of a Simplified Montreal Cognitive Assessment for Long-Term Care Residents.</h3>
+          <p class="journal-source">Journal of the American Medical Directors Association &middot; Development and 18-Month Evaluation of a Simplified Montreal Cognitive Assessment for Long-Term Care Residents.</p>
+          <p>開發並評估一款簡化版蒙特婦立 cognitive assessment (MCA) 專為長期照護居民設計，旨在簡化篩檢流程與提高實務效率。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">長期照護設施居民</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">簡化版蒙特婦立量表</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">標準蒙特婦立量表或臨床診斷</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">篩檢效率提升與診斷效度維持</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">認知評估</span><span class="tag">輕度認知障礙</span><span class="tag">篩檢</span><span class="tag">長期照護</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43198265/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-low">低實用性</span>
+          </div>
+          <h3>Montelukast effects in dementia: Results of a randomized placebo controlled phase 2A trial.</h3>
+          <p class="journal-source">Alzheimer's & dementia (New York, N. Y.) &middot; Montelukast effects in dementia: Results of a randomized placebo controlled phase 2A trial.</p>
+          <p>Phase 2A randomised placebo-controlled trial 探討曲維姬曲利士 (Montelukast) 在痴呆症患者中的效果，作為潛在的抗炎治療方案。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">痴呆症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">曲維姬曲利士 (Montelukast)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">安慰劑</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">認知功能或臨床症狀變化</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">藥物治療</span><span class="tag">臨床試驗</span><span class="tag">抗炎</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43201740/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🎮</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>A game-based screening for mild cognitive impairment: feasibility, concurrent validity, and diagnostic accuracy in older adults.</h3>
+          <p class="journal-source">Aging & mental health</p>
+          <p>驗證一款遊戲化認知篩檢工具在老年人中之可行性、共同時效性與診斷準確性，提供一種非傳統、高參與度的認知評估新選項。</p>
+          <div class="card-footer">
+            <span class="tag">失智症篩檢</span><span class="tag">輕度認知障礙</span><span class="tag">認知評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43207617/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🗺️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Beyond Geography: A Qualitative Yarning Study of Place in Dementia Diagnosis and Care With Aboriginal and Torres Strait Islander Peoples.</h3>
+          <p class="journal-source">Dementia (London, England)</p>
+          <p>運用「Yarning」方法探討土著人民對失智症診斷與照護中「地點」與歸屬感的意涵，揭示文化適應性診斷之必要性。</p>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">文化醫療</span><span class="tag">原住民健康</span><span class="tag">診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43207220/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Precision medicine in Alzheimer's Disease: Current challenges, emerging biomarkers, and strategies for personalized diagnosis and prevention-A systematic review.</h3>
+          <p class="journal-source">The journal of prevention of Alzheimer's disease</p>
+          <p>綜述精準醫學在阿茲海默症上的現狀，整理新興生物標記與個人化診斷預防策略，點出目前的實踐瓶頸。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標記</span><span class="tag">精準醫學</span><span class="tag">預防</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43204946/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">😴</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Nonpharmacologic Sleep Interventions for Persons Living With Dementia and Their Caregivers: A Systematic Review and Meta-Analysis.</h3>
+          <p class="journal-source">Journal of the American Medical Directors Association</p>
+          <p>系統綜述與Meta分析證實非藥物睡眠介入能顯著改善失智症患者與照顧者的睡眠品質，證明其在症狀管理上的實質效益。</p>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">睡眠</span><span class="tag">BPSD</span><span class="tag">照顧者</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43205051/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💻</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Engagement Strategies in Virtual Group Cognitive Stimulation Therapy: A Thematic Analysis of Video Observations and Interviews With People With Dementia, Family Caregivers, and Group Facilitators.</h3>
+          <p class="journal-source">Dementia (London, England)</p>
+          <p>分析虛擬群組認知刺激治療的參與度策略，透過影像觀察與訪談，提供設計遠端認知干預的實務指南。</p>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">非藥物治療</span><span class="tag">認知復健</span><span class="tag">照顧者</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43204867/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📋</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Development and 18-Month Evaluation of a Simplified Montreal Cognitive Assessment for Long-Term Care Residents.</h3>
+          <p class="journal-source">Journal of the American Medical Directors Association</p>
+          <p>開發並評估一款簡化版蒙特婦立 cognitive assessment (MCA) 專為長期照護居民設計，旨在簡化篩檢流程與提高實務效率。</p>
+          <div class="card-footer">
+            <span class="tag">認知評估</span><span class="tag">輕度認知障礙</span><span class="tag">篩檢</span><span class="tag">長期照護</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43198265/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Montelukast effects in dementia: Results of a randomized placebo controlled phase 2A trial.</h3>
+          <p class="journal-source">Alzheimer's & dementia (New York, N. Y.)</p>
+          <p>Phase 2A randomised placebo-controlled trial 探討曲維姬曲利士 (Montelukast) 在痴呆症患者中的效果，作為潛在的抗炎治療方案。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">藥物治療</span><span class="tag">臨床試驗</span><span class="tag">抗炎</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43201740/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📝</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Cross-validation of the Dementia Worry Assessment Scale among middle-aged and older adults living in a Japanese community without a diagnosis of dementia: A methodological study.</h3>
+          <p class="journal-source">Belitung nursing journal</p>
+          <p>在日本社區中無痴呆診斷的中老年人群中驗證失智憂慮評估量表，探討其信度與效度。</p>
+          <div class="card-footer">
+            <span class="tag">認知評估</span><span class="tag">心理健康</span><span class="tag">篩檢</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43201818/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚕️</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>A Association of pre-, intra-, and postoperative anticholinergic and sedative burden with postoperative delirium in older orthopedic and trauma surgery patients: a retrospective cohort study.</h3>
+          <p class="journal-source">BMC anesthesiology</p>
+          <p>回顧性 cohort study 探討術前、術中藥物負擔與老年骨科創傷患者術後意識障礙之關聯，強調鎮定劑與抗膽鹼藥物風險。</p>
+          <div class="card-footer">
+            <span class="tag">老年照護</span><span class="tag">藥物安全</span><span class="tag">意識障礙</span><span class="tag">預防</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43206722/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤖</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Engagement of Older Adults With Mild Cognitive Impairment in a Social Robot-Based Intervention: Multicountry Proof-of-Concept Study.</h3>
+          <p class="journal-source">JMIR aging</p>
+          <p>多國 proof-of-concept study 探討社交機器人在輕度認知障礙老年人中的接受度與互動效果，展現科技介入的潛力。</p>
+          <div class="card-footer">
+            <span class="tag">輕度認知障礙</span><span class="tag">社交機器人</span><span class="tag">認知復健</span><span class="tag">技術介入</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43204840/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧪</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Early mesoaccumbal dopamine dysfunction and sensitivity to cannabinoid modulation in APP/PS1 mice.</h3>
+          <p class="journal-source">Neurobiology of disease</p>
+          <p>在阿茲海默症模型小鼠中，早期中核腹側多巴胺功能障礙，並對大麻素調節顯示敏感性，提供新的藥物靶點思路。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">神經科學</span><span class="tag">生物標誌</span><span class="tag">動物研究</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43205514/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Biphasic Remodeling of GABAergic Inhibition in Alzheimer's Disease: From Compensatory Tonic Enhancement to Maladaptive Circuit Failure.</h3>
+          <p class="journal-source">Current Alzheimer research</p>
+          <p>探討阿茲海默症中 GABAergic 抑制性神經遷變的雙相重塑過程，從補償性增強惡變為電路故障。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">神經科學</span><span class="tag">神經遷變</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43207141/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Design and Characterization of Polycaprolactone-Coated Laser-Induced Graphene Based Biosensing Platform for Amyloid-β42.</h3>
+          <p class="journal-source">Langmuir : the ACS journal of surfaces and colloids</p>
+          <p>設計一款聚酯乙烯覆蓋雷射诱导石墨烯生物感測平台，專用於 Amyloid-β42 的檢測，展現感測技術創新。</p>
+          <div class="card-footer">
+            <span class="tag">生物標誌</span><span class="tag">感測技術</span><span class="tag">阿茲海默症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43203283/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🛡️</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Hesperetin Preserves Blood-Brain Barrier Integrity and Alters LRP1/RAGE/P-Glycoprotein Expression in an Aβ(1-42) Injury Model.</h3>
+          <p class="journal-source">ACS omega</p>
+          <p> hesperetin 在 Aβ(1-42) 損傷模型中保護血脈屏障完整性，並調節 LRP1/RAGE/P-糖蛋白表達，展現潛在神經保護機制。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">血脈屏障</span><span class="tag">生物標誌</span><span class="tag">藥物治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43208603/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Gut Microbiota and Alzheimer's Disease: A Comparative Bibliometric Analysis of Web of Science and Scopus with Visual Mapping of Research Trajectories (2010-2025).</h3>
+          <p class="journal-source">Molecular neurobiology</p>
+          <p>比較分析 Web of Science 與 Scopus 中腸菌群與阿茲海默症的文獻趨勢，提供研究軌跡視覺映射。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">腸菌群</span><span class="tag">流行病學</span><span class="tag">生物標誌</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43203415/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Mesenchymal Stem Cells Cultured in 3D Hydrogels Improve Cognitive Impairment in an Alzheimer's Disease Model by Extracellular Vesicle Mediating Delivery of miR-186, miR-375, and miR-410 into the Hippocampus.</h3>
+          <p class="journal-source">Stem cell reviews and reports</p>
+          <p>3D 水凝膜文化的間葉幹細胞透過細胞外囊泡將 miR-186, miR-375, miR-410 傳遞至海馬，改善阿茲海默症模型認知損害。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">幹細胞</span><span class="tag">生物治療</span><span class="tag">動物研究</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43203396/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>SSH3 mediates microglial apoptosis in Alzheimer's disease via modulation of the p38/JNK signaling pathway.</h3>
+          <p class="journal-source">Metabolic brain disease</p>
+          <p>SSH3 通過調節 p38/JNK 信號通路介導阿茲海默症中小膠質細胞凋亡，作為潛在的分子靶點。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">炎症</span><span class="tag">分子機制</span><span class="tag">動物研究</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43203367/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚖️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Childhood body mass index trajectories and dementia in adult life.</h3>
+          <p class="journal-source">Scandinavian journal of public health</p>
+          <p>追蹤童年 BMI 軌跡與成年後痴呆風險的關聯，揭示終身體重管理對認知健康的重要性。</p>
+          <div class="card-footer">
+            <span class="tag">預防</span><span class="tag">老年健康</span><span class="tag">流行病學</span><span class="tag">生活方式</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43207196/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦠</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Gut-derived inflammation engages hippocampal adaptive blood-brain barrier response involving transthyretin.</h3>
+          <p class="journal-source">Gut microbes</p>
+          <p>腸源性炎症啟動海馬適應性血脈屏障反應，涉及轉甲状腺素蛋白，提出新的腦-腸軸機制。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">腸菌群</span><span class="tag">血脈屏障</span><span class="tag">神經科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43200198/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏥</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Neurological Disease Burden and Postacute Rehabilitation Capacity Gaps in Saudi Arabia: A Retrospective Health System Analysis.</h3>
+          <p class="journal-source">Annals of African medicine</p>
+          <p>沙特阿拉伯神經系統疾病負擔與急性後期復健能力缺口的健康系統分析，點出系統性資源不足。</p>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">康復醫學</span><span class="tag">健康系統</span><span class="tag">區域差異</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43207604/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👨‍👩‍👧‍👦</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Shared Care: Family and Paid Caregiving for Older Adults With and Without Dementia in the Community.</h3>
+          <p class="journal-source">Journal of the American Medical Directors Association</p>
+          <p>社區中有無痴呆老年人的家庭與付費照護者共同照護模式分析，探討照護分擔與資源分配。</p>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">照顧者</span><span class="tag">社區照護</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43205048/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Alzheimer's disease therapeutics: focus on neurodegeneration.</h3>
+          <p class="journal-source">The journal of prevention of Alzheimer's disease</p>
+          <p>聚焦阿茲海默症藥物治療中對神經退化的干預策略，回顧目前臨床可用與研發中的藥物。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">藥物治療</span><span class="tag">神經退化</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43204938/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌿</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Quercetin in the Treatment of Neurological Disorders: Mechanisms and Clinical Applications.</h3>
+          <p class="journal-source">Current neuropharmacology</p>
+          <p>槲皮素在神經系統疾病治療中的機制與臨床應用綜述，具抗氧化與抗炎潛力。</p>
+          <div class="card-footer">
+            <span class="tag">藥物治療</span><span class="tag">神經科學</span><span class="tag">抗氧化</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43202564/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🫒</span>
+            <span class="utility-low utility-sm">low</span>
+          </div>
+          <h3>Hydroxytyrosol and Brain Aging: Mechanistic Evidence and Translational Challenges.</h3>
+          <p class="journal-source">Mechanisms of ageing and development</p>
+          <p>橄欖油素與腦老化的機制證據與轉譯挑戰，探討抗氧化在認知衰減中的角色。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">抗氧化</span><span class="tag">生活方式</span><span class="tag">預防</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43205797/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">阿茲海默症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">55</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">失智症照護</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:69%"></div></div>
+              <span class="topic-count">38</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">認知評估</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:36%"></div></div>
+              <span class="topic-count">20</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">生物標誌</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:27%"></div></div>
+              <span class="topic-count">15</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">非藥物治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">14</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">腸菌群</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:18%"></div></div>
+              <span class="topic-count">10</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">預防</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">9</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">血脈屏障</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+              <span class="topic-count">6</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">社交機器人</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">社區照護</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:5%"></div></div>
+              <span class="topic-count">3</span>
+            </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">失智症</span><span class="keyword">阿茲海默症</span><span class="keyword">認知障礙</span><span class="keyword">篩檢</span><span class="keyword">非藥物治療</span><span class="keyword">照顧者</span><span class="keyword">生物標誌</span><span class="keyword">精準醫學</span><span class="keyword">睡眠</span><span class="keyword">腸菌群</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <span class="clinic-name">李政洋身心診所首頁</span>
+        <span class="clinic-arrow">&rarr;</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <span class="clinic-name">訂閱電子報</span>
+        <span class="clinic-arrow">&rarr;</span>
+      </a>
+      <a href="https://buymeacoffee.com/CYlee" class="clinic-link" target="_blank">
+        <span class="clinic-icon">☕</span>
+        <span class="clinic-name">Buy Me a Coffee</span>
+        <span class="clinic-arrow">&rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/dementia-research">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
