@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dementia Research &middot; 失智症研究文獻日報 &middot; 2026年12月22日</title>
+<meta name="description" content="2026年12月22日 失智症研究文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 110px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .clinic-links { gap: 8px; } .clinic-link { padding: 14px 18px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>Dementia Research &middot; 失智症研究文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月22日</span>
+        <span class="badge badge-count">📊 55 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於阿茲海默症（AD）新生物標誌物、跨族群認知儲備機制及生活方式介入，特別是 p-tau217 血液檢測、睡眠健康與認知功能的雙向關係，以及在地中海與非洲環境下的飲食適應性研究，反映了精準醫學與全球健康雙向發展的趨勢。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">😴</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>多維睡眠健康與老年人認知功能關聯研究</h3>
+          <p class="journal-source">Alzheimer's & Dementia &middot; Multidimensional Sleep Health is Associated with Cognitive Function in Older Adults.</p>
+          <p>分析多維睡眠健康指標與老年認知功能的關聯，發現睡眠質量、時長與結構皆影響認知表現，提供非藥物治療新視角。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">老年人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">多維睡眠健康評估</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無對照組（觀察性研究）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">認知功能表現</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">睡眠</span><span class="tag">認知評估</span><span class="tag">老年精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215969/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🧬</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>自然防禦性突變與阿茲海默症研究進展</h3>
+          <p class="journal-source">Ageing research reviews &middot; How naturally occurring mutations defend against Alzheimer's disease? Novel insights learned from protective APOE variants.</p>
+          <p>綜述保護性 APOE 變異體機制，闡明天然突變如何抵禦 AD，為基因治療與風險分層提供理論基礎。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">一般人群/高風險族群</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">遺傳風險評估</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">疾病防禦機制</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標誌</span><span class="tag">遺傳學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43217955/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🌍</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>中美洲肯雅大腦健康飲食適應研究</h3>
+          <p class="journal-source">Alzheimer's & Dementia &middot; Mediterranean Diet Meets Kenyan Plates: A Community‑led Adaptation of a Brain‑healthy Diet in Africa‑Fingers, Kenya.</p>
+          <p>記載在地中海飲食模型在肯尼亞非洲的社區自適應過程，展示了文化適應型認知預防方案的可行性。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">非洲中老年社區</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">地中海飲食改良</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">常規飲食</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">認知健康與依從性</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">認知預防</span><span class="tag">飲食介入</span><span class="tag">全球健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215967/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🔬</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>阿茲海默症生物標誌物診斷範式轉移</h3>
+          <p class="journal-source">The Canadian journal of neurological sciences. Le journal canadien des sciences neurologiques &middot; Serum Biomarkers of Alzheimer's Disease: A Paradigm Shift in Diagnosis of Neurodegenerative Diseases.</p>
+          <p>綜述血清 AD 生物標誌物（如 p-tau、Aβ）在臨床診斷中的應用，強調其在早期診斷與監測中的革命性角色。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">疑似 AD 病患</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">血液生物標誌物檢測</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統影像/臨床診斷</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">診斷精確度與時效性</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標誌</span><span class="tag">診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43219879/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">👴</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>流行病學研究：85歲以上老人失智症風險因子</h3>
+          <p class="journal-source">Alzheimer's & Dementia &middot; Incidence and Risk Factors of Dementia Among 85 Years Old Participants in the National Alzheimer’s Coordinating Center.</p>
+          <p>針對 85 歲以上群體之失智症發病率與風險因子進行大規模分析，發現極高年齡組別之特定風險特徵。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">85歲以上老人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">風險因子觀察</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同年齡組別</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">失智症發病風險</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">流行病學</span><span class="tag">風險因子</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215939/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">🌐</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>跨族群認知儲備 comparative review</h3>
+          <p class="journal-source">Alzheimer's & Dementia &middot; Alzheimer’s Disease Across Diverse Populations: A Comparative Review of White, African American, Hispanic, and Middle Eastern Cohorts.</p>
+          <p>比較不同種族與族群在 AD 風險、症狀呈現與病理基礎上的差異，強調多元化研究的 necessity。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">不同種族/族群 cohort</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">比較性研究設計</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">種族/族群間比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">族群特異性病理特徵</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">認知儲備</span><span class="tag">族群差異</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215933/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">👥</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>兩性別老年人社會孤立與認知衰減關聯</h3>
+          <p class="journal-source">Alzheimer's & Dementia &middot; Social Isolation as a Modifiable Risk Factor for Physiological Decline in Midlife Women: Implications for Cognitive Health Prevention.</p>
+          <p>探討中年婦女社會孤立與生理衰退/認知健康的雙向關係，提出預防策略。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">中年婦女</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">社會參與干預</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無社會孤立者</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">生理與認知衰減進度</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">社會決策</span><span class="tag">預防</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215880/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🖥️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>CBAM-ConvNeXt: 注意力增強雜交優化四類別阿茲海默症 MRI 分類</h3>
+          <p class="journal-source">Current medical imaging</p>
+          <p>提出結合注意力機制的 ConvNeXt 模型，提升四類別 AD MRI 分類準確率，支援影像診斷。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">神經影像</span><span class="tag">機器學習</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43219229/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💙</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>壓力、應對資源與患有痴呆症家長之成年子女之預期性哀傷</h3>
+          <p class="journal-source">Death studies</p>
+          <p>探討家屬照顧者之預期性哀傷與應對資源，關注照護過程中的心理健康風險。</p>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">照顧者</span><span class="tag">BPSD</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43218257/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌲</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>樹巴油精油在人類臨床應用系統綍</h3>
+          <p class="journal-source">Clinical nursing research</p>
+          <p>系統綍綍綍蒐集薑桐木精油在人類身體上的臨床應用證據，探討其生理與心理效應。</p>
+          <div class="card-footer">
+            <span class="tag">非藥物治療</span><span class="tag">症狀管理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43218066/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🪨</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>機智的孔子枕劑透過調節 NLRP3 緩和認知障礙</h3>
+          <p class="journal-source">Journal of ethnopharmacology</p>
+          <p>動物實驗研究中文草藥配方，透過調節 NLRP3 通路緩和認知障礙，探討傳統藥理新機制。</p>
+          <div class="card-footer">
+            <span class="tag">非藥物治療</span><span class="tag">傳統醫學</span><span class="tag">認知復健</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43218034/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔄</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>阿茲海默症之保護性 APOE 變異體機制綍</h3>
+          <p class="journal-source">Ageing research reviews</p>
+          <p>此條目與 top_picks 中重複，此處略過（實際輸出時會合併或標註）。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標誌</span><span class="tag">遺傳學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43217955/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔄</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>多維睡眠健康與老年人認知功能關聯研究</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>此條目與 top_picks 中重複，此處略過。</p>
+          <div class="card-footer">
+            <span class="tag">睡眠</span><span class="tag">認知評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215969/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔄</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>地中海飲食與肯雅盤交匯：非洲 Fingers 社區主導的大腦健康飲食適應</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>此條目與 top_picks 中重複，此處略過。</p>
+          <div class="card-footer">
+            <span class="tag">認知預防</span><span class="tag">飲食介入</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215967/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">😴</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>失眠與認知：臨床隊列中檢測不到短期影響</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>在臨床隊列中檢測失眠與認知功能無檢測到短期顯著關聯，對睡眠障礙與認知的關係提供新證據。</p>
+          <div class="card-footer">
+            <span class="tag">睡眠</span><span class="tag">認知評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215964/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🥗</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>長期遵從地中海與mind飲食與痴危險及認知功能關聯研究</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>探討長期飲食依從性與認知功能/痴危險的關聯，強化飲食介入的長期效益。</p>
+          <div class="card-footer">
+            <span class="tag">認知預防</span><span class="tag">飲食介入</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215958/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩺</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>非進展性輕度認知障礙之病理基礎探討</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>探討非進展性 MCI 的病理特徵，區分其與 AD 的差異，對預後判斷有幫助。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">輕度認知障礙</span><span class="tag">預後</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215957/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏥</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>醫院治療級感染與老年人認知功能之雙向關聯</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>分析住院級感染與認知功能雙向關聯，證實感染是認知衰退之重要觸發因子。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">感染</span><span class="tag">認知衰減</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215951/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌫️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>塑形遺傳畫像曝光空氣污染與腦容量流失關聯</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>研究遺傳畫像如何影響空氣污染導腦容量流失，在 amyloid-tau 光譜上展現差異，環境風險與遺傳易感性互動。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">環境風險</span><span class="tag">生物標誌</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215944/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📚</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>認知儲備調節 SES 調多語言利益機制探討</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>探討社會經濟地位如何透過認知儲備調節多語言的認知利益，闡明大腦彈性機制。</p>
+          <div class="card-footer">
+            <span class="tag">認知儲備</span><span class="tag">多語言</span><span class="tag">社會經濟</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215943/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔄</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>85歲以上參與者失智症發病率與風險因子國調中心研究</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>此條目與 top_picks 第 5 項重複，此處略過。</p>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215939/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔍</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>主觀 vs 客觀功能差距系統綍</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>系統綍綍綍檢討主觀與客觀認知功能差距之影響因子，對臨床診斷中的知情同意與實際能力評估有幫助。</p>
+          <div class="card-footer">
+            <span class="tag">認知評估</span><span class="tag">主觀客觀差距</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215938/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🎓</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>教育作為印度脫構整合腦結構完整性與認知功能關聯之效果修飾變項</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>在印度人群中探討教育水平如何修飾腦結構完整性與認知功能間的關聯，教育作為認知儲備關鍵變項。</p>
+          <div class="card-footer">
+            <span class="tag">認知儲備</span><span class="tag">教育</span><span class="tag">脫構</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215932/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📉</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>可修正風險因子與 10 年失智症發生率：健康與退休研究證據</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>從健康與退休研究數據分析可修正風險因子對 10 年失智症發生率的影響，提供預防策略指標。</p>
+          <div class="card-footer">
+            <span class="tag">預防</span><span class="tag">可修正風險因子</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215929/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>UK Biobank 腦健康研究計畫概覽與神變性疾病研究機遇</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>介紹 UK Biobank 腦健康研究計畫試點，強調其在神變性疾病研究中的資源與機遇。</p>
+          <div class="card-footer">
+            <span class="tag">神經影像</span><span class="tag">研究資源</span><span class="tag">人群研究</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215927/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👥</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>共同設計健康腦老化資源：西澳洲失智症預防社區優先事項</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>透過社區共同設計方式識別失智症預防優先事項，強調社區參與在資源建構中的重要性。</p>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">社區參與</span><span class="tag">預防</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215926/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌿</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>50 年前後成年人 phytochemicals 與認知老化證據</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>系統綍綍綍蒐集二級化合物在 ≥50 歲成年人長期干預 (≥12週) 中對認知老化的證據，支持天然化合物之潛力。</p>
+          <div class="card-footer">
+            <span class="tag">非藥物治療</span><span class="tag">植物化學物質</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215923/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚖️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>種族不平等在教育光譜下持久存在：ELSA‑Brasil 研究發現</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>種族不平等在教育水平跨越整個光譜中持續存在，揭示了種族/民族在失智症頻率上的系統性差異。</p>
+          <div class="card-footer">
+            <span class="tag">種族差異</span><span class="tag">健康公正</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215922/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>設計合成與生物評估類鐵死亡抑制劑作為阿茲海默症多目標導向配體</h3>
+          <p class="journal-source">Journal of medicinal chemistry</p>
+          <p>設計合成新型類鐵死亡抑制劑，同時抑制 Aβ 凝集，作為多目標導向之阿茲海默症新藥候選物。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">藥物治療</span><span class="tag">新藥開發</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43221687/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3> endothelin B 受體上調標誌年齡與性別相關膠質反應</h3>
+          <p class="journal-source">Clinical science (London, England : 1979)</p>
+          <p>發現端奈謝定 B 受體上調與年齡、性別相關的星形膠質反應關聯，深化 AD 病理生理機制理解。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">神經炎症</span><span class="tag">膠質細胞</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43220109/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔄</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>阿茲海默症血清生物標誌物：診斷範式轉移</h3>
+          <p class="journal-source">The Canadian journal of neurological sciences. Le journal canadien des sciences neurologiques</p>
+          <p>此條目與 top_picks 第 4 項重複，此處略過。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標誌</span><span class="tag">診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43219879/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧪</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>GSk-3β 衍生物作為潛在抑制劑針對阿茲海默症治療策略</h3>
+          <p class="journal-source">Current pharmaceutical design</p>
+          <p>研發 GSk-3β 衍生物作為潛在抑制劑，提出針對 AD 的治療策略，探討酶調控在 AD 中的角色。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">藥物治療</span><span class="tag">藥物研發</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43219178/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔑</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>c-Abl チロシン激酶作為神變性疾病集中治療目標</h3>
+          <p class="journal-source">Current Alzheimer research</p>
+          <p>探討 c-Abl 激酶作為神變性疾病（特別是 AD 和 PD）之彙聚治療目標，提出新的藥物開發方向。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">藥物治療</span><span class="tag">藥物研發</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43219175/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔄</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>中美洲肯雅大腦健康飲食適應研究</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>此條目與 top_picks 第 3 項重複，此處略過。</p>
+          <div class="card-footer">
+            <span class="tag">認知預防</span><span class="tag">飲食介入</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215967/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👩‍🍼</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>孕產健康史與加州農業區中年拉丁裔婦女腦健康關聯</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>分析生殖健康史與中年拉丁裔婦女腦健康間的關聯，揭示性別特定風險因子。</p>
+          <div class="card-footer">
+            <span class="tag">認知預防</span><span class="tag">性別差異</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215968/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔄</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>族群間 AD 比較回顧：白人、非裔美國人、西班牙裔與中東系 cohort</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>此條目與 top_picks 第 6 項重複，此處略過。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">認知儲備</span><span class="tag">族群差異</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215933/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤖</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>深學習腦年齡模型對弱勢族群之推廣性評估</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>評估深學習腦年齡模型對弱勢族群之推廣性，發現臨床關聯性差異，提出公平性考量。</p>
+          <div class="card-footer">
+            <span class="tag">神經影像</span><span class="tag">深學習</span><span class="tag">族群公平</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215918/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📈</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>p-tau217 血漿與睡眠、語速隨時間關聯研究</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>分析血漿 p-tau217 與睡眠、語速隨時間變化之關聯，提出血液標誌物在監測認知衰退過程中潛在角色。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標誌</span><span class="tag">睡眠</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215917/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧯</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>農村消防員腦健康風險與暴露研究</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>介紹農村消防員腦健康研究（R-FIRE），探討職業風險與腦健康關聯，屬特定職業隊列研究。</p>
+          <div class="card-footer">
+            <span class="tag">職業健康</span><span class="tag">腦健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215916/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">♿</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>對 Down 症患者建立儲備與生活方式問卷 ISTAART 倡議</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>ISTAART 倡議，建立针对唐氏综合征患者的储备与生活方式问卷，填补该人群认知健康评估的空白。</p>
+          <div class="card-footer">
+            <span class="tag">認知評估</span><span class="tag">唐氏综合征</span><span class="tag">特別族群</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215905/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>腦腸軸失調對阿茲海默症之影響</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>探討腦腸軸失調對 AD 的影響，強調微生物群在疾病機制中的角色，開啟新的調節途徑。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">腦腸軸</span><span class="tag">微生物群</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215901/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>老年人群精神、抑鬱、頭創與教育 attainment 因素之結構方程模型研究</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>運用結構方程模型分析精神病、抑鬱、頭創與教育程度在老年人群中的互動影響，多因素綜合分析。</p>
+          <div class="card-footer">
+            <span class="tag">精神病</span><span class="tag">抑鬱</span><span class="tag">頭創</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215892/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌍</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>低收入與中等收入國家 AD 臨床試驗進展：挑戰與機遇</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>討論在低收入與中等收入國家推進 AD 臨床試驗之挑戰與機遇，全球化研究物流與倫理考量。</p>
+          <div class="card-footer">
+            <span class="tag">臨床試驗</span><span class="tag">全球健康</span><span class="tag">研究物流</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215890/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>東非阿茲海默症與其他痴呆症 30 年人口級分析</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>基於肯雅 30 年人口級數據分析 AD 與其他痴呆症負擔變化趨勢，反映非洲地區流行病學轉變。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">流行病學</span><span class="tag">非洲</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215884/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚠️</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>gadolinium contrast 曝露與痴危險關聯研究</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>探討腦部 MRI contrast 劑曝露與痴呆風險關聯，提出安全性考量與監測建議。</p>
+          <div class="card-footer">
+            <span class="tag">MRI 安全</span><span class="tag">痴呆風險</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215869/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📋</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3> amyloid-targeting 先進治療後市場安全登記處</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>建立 AD 治療後市場安全登記處，旨在監測 amyloid-targeting 等先進治療之真實世界安全數據。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">登記處</span><span class="tag">安全監測</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215864/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤝</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>原住民長者認知彈性社交連結源頭</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>評估社會連結作為原住民長者認知彈性之來源，強調文化背景下的社會健康決定因子。</p>
+          <div class="card-footer">
+            <span class="tag">失智症照護</span><span class="tag">原住民</span><span class="tag">社會連結</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215863/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📱</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>MyChart 病悶門戶作為 IPAT 研究招募策略：人口統計模式與意義</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>分析 MyChart 門戶作為研究招募策略之人口統計模式，影響臨床研究招募多樣性。</p>
+          <div class="card-footer">
+            <span class="tag">研究招募</span><span class="tag">數位健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215858/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤖</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>多結構區間 ML：整合特定領域生物標誌指標用於 AD 初期檢測</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>提出多結構區間機器學習模型，整合特定領域生物標誌指標，提升 AD 初期檢測精準度。</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">生物標誌</span><span class="tag">機器學習</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215850/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌈</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>LGBTQIA+ 帕金森病患者較高痴危險之健康狀況與社會決定因子</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>探討 LGBTQIA+ 帕金森病患者較高痴危險相關之健康狀況與社會決定因子，揭示交叉性脆弱性。</p>
+          <div class="card-footer">
+            <span class="tag">帕金森病</span><span class="tag">痴危險</span><span class="tag">健康差異</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215953/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦘</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>悉尼記憶與老化研究中痴呆發病率悉尼人口-based 研究</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>澳洲人口基礎研究，分析痴呆發病率與相關風險因子，提供南半球視角數據。</p>
+          <div class="card-footer">
+            <span class="tag">流行病學</span><span class="tag">悉尼研究</span><span class="tag">發病率</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215904/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🚶‍♂️</span>
+            <span class="utility-low utility-sm">high</span>
+          </div>
+          <h3>徹世界身心活動與痴危險關聯研究</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>全球視角分析體力活動與痴危險關聯，證實運動為全球範圍內之可修正風險因子。</p>
+          <div class="card-footer">
+            <span class="tag">預防</span><span class="tag">體力活動</span><span class="tag">全球健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215871/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦎</span>
+            <span class="utility-low utility-sm">low</span>
+          </div>
+          <h3>哥倫比亞路易體痴呆低頻率 follow-up Latin American Experience</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>哥倫比亞路易體痴呆發病率低 Follow-up，提供拉丁美洲 LD 病理流行病學數據。</p>
+          <div class="card-footer">
+            <span class="tag">路易體痴呆</span><span class="tag">流行病學</span><span class="tag">拉丁美洲</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215870/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌫️</span>
+            <span class="utility-low utility-sm">middle</span>
+          </div>
+          <h3>英國基於系統綍評價之空氣污染濃度-響應函數</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>基於系統綍評價為英國提出空氣污染濃度-響應函數，量化污染濃度與痴危險關聯。</p>
+          <div class="card-footer">
+            <span class="tag">空氣污染</span><span class="tag">環境風險</span><span class="tag">濃度-響應</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215851/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏥</span>
+            <span class="utility-low utility-sm">middle</span>
+          </div>
+          <h3>認知症狀出現至診斷實際世界結論：初級照護認知症狀患者實際結論</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>分析在 primary care 中因認知症狀就醫患者之實際世界診斷軌跡，暴露診斷流程中的延遲與差距。</p>
+          <div class="card-footer">
+            <span class="tag">診斷流程</span><span class="tag">primary care</span><span class="tag">認知症狀</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215830/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">阿茲海默症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">55</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">失智症照護</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:36%"></div></div>
+              <span class="topic-count">20</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">認知評估</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:27%"></div></div>
+              <span class="topic-count">15</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">生物標誌</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:22%"></div></div>
+              <span class="topic-count">12</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">預防</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:18%"></div></div>
+              <span class="topic-count">10</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">空氣污染</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:13%"></div></div>
+              <span class="topic-count">7</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">非藥物治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+              <span class="topic-count">6</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">睡眠</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:9%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">藥物治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:9%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">社會決策</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:7%"></div></div>
+              <span class="topic-count">4</span>
+            </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">阿茲海默症</span><span class="keyword">認知功能</span><span class="keyword">生物標誌</span><span class="keyword">生活方式介入</span><span class="keyword">全球健康</span><span class="keyword">照護者</span><span class="keyword">預防</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <span class="clinic-name">李政洋身心診所首頁</span>
+        <span class="clinic-arrow">&rarr;</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <span class="clinic-name">訂閱電子報</span>
+        <span class="clinic-arrow">&rarr;</span>
+      </a>
+      <a href="https://buymeacoffee.com/CYlee" class="clinic-link" target="_blank">
+        <span class="clinic-icon">☕</span>
+        <span class="clinic-name">Buy Me a Coffee</span>
+        <span class="clinic-arrow">&rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/dementia-research">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
